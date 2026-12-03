@@ -1,12 +1,4 @@
-﻿
-/* =====================================================================
-   PÁGINA DE PROJETOS  (substitui TODOS os blocos anteriores de projetos
-   no site.css: .marquee, .project-card, .project-tile, .hero-glow da página)
-   Layout próprio (CSS grid): não depende da versão do Bootstrap.
-   ===================================================================== */
-
-/* Fundo contínuo: brilho no topo (atrás do header) que desce pela página */
-.projetos-page {
+﻿.projetos-page {
     color: #fff;
     background-color: #000;
     background-image: radial-gradient(75% 520px at 50% 0%, rgba(88, 96, 255, .42), transparent 75%), radial-gradient(45% 420px at 100% 38%, rgba(56, 139, 253, .16), transparent 75%), radial-gradient(45% 420px at 0% 68%, rgba(124, 108, 255, .16), transparent 75%), radial-gradient(60% 380px at 50% 100%, rgba(56, 139, 253, .18), transparent 75%);
@@ -226,6 +218,7 @@
             transform: translateY(-8px);
         }
 
+/* ---------- Celular / tablet ---------- */
 @media (max-width: 991.98px) {
     .project-inner {
         grid-template-columns: 1fr;

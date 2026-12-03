@@ -12,7 +12,7 @@
         new { Numero = "02", Tag = "E-commerce", Titulo = "Loja Virtual",
               Descricao = "Loja responsiva com catálogo, carrinho de compras e acompanhamento de pedidos.",
               Tecnologias = new[] { "ASP.NET", "Bootstrap", "MySQL" },
-              Imagem = "~/Images/LojaVitualCanecas.png", Url = "#" },
+              Imagem = "~/Images/LojaVirtualCanecas.png", Url = "#" },
 
         new { Numero = "03", Tag = "Mobile",   Titulo = "Aplicativo Mobile",
               Descricao = "Aplicativo multiplataforma, rápido e fluido, para Android e iOS com um único código.",
@@ -25,68 +25,57 @@
               Imagem = "~/Images/ProjetoAspConcessionaria.jpg", Url = "#" },
     };
 }
+@* Fundo único e contínuo: o brilho nasce no topo (atrás do header) e desce pela página *@
+<section class="projetos-page vw-100 position-relative start-50 translate-middle-x overflow-hidden">
 
-<section class="bg-black text-white vw-100 position-relative start-50 translate-middle-x overflow-hidden" data-bs-theme="dark">
-
-
-    <div class="hero-glow">
-        <div class="container text-center pt-5 mt-4 pb-5">
-            <span class="badge rounded-pill text-bg-dark border border-secondary fw-normal px-3 py-2 mb-4">Portfólio</span>
-            <h1 class="display-3 fw-bold">
-                Nossos <span class="text-primary">Projetos</span>
-            </h1>
-            <p class="lead text-white-50 mx-auto mb-0" style="max-width:620px">
-                Soluções reais, do sistema ao aplicativo. Clique na imagem para ver cada projeto.
-            </p>
-        </div>
+    @* ===== TOPO ===== *@
+    <div class="container text-center projetos-topo">
+        <h1 class="display-3 fw-bold mt-4">
+            Nossos <span class="text-primary">Projetos</span>
+        </h1>
+        <p class="lead mx-auto mb-0 projetos-sub">
+            Soluções reais, do sistema ao aplicativo. Clique na imagem para ver cada projeto.
+        </p>
     </div>
 
-
-    <div class="container py-5">
-        <div class="d-grid gap-5">
+    @* ===== CARDS NA HORIZONTAL ===== *@
+    <div class="container pb-5">
+        <div class="projetos-lista">
             @for (var i = 0; i < projetos.Length; i++)
             {
                 var p = projetos[i];
-                var invertido = i % 2 == 1;
 
-                <article class="project-row reveal @(invertido ? "from-right" : "from-left")">
-                    <div class="project-inner row g-0 align-items-stretch">
-[]
-                        <div class="col-lg-6 @(invertido ? "order-lg-2" : "")">
-                            <a href="@p.Url" target="_blank" rel="noopener noreferrer"
-                                   class="project-media card-zoom d-block position-relative overflow-hidden h-100"
-                                   aria-label="Abrir projeto @p.Titulo">
-                                <div class="ratio ratio-16x9 h-100">
-                                    <img src="@Url.Content(p.Imagem)" alt="Projeto @p.Titulo" class="object-fit-cover">
-                                </div>
-                                <span class="project-shine" aria-hidden="true"></span>
-                            </a>
-                        </div>
+                <article class="project-row reveal @(i % 2 == 1 ? "from-right" : "from-left")">
+                    <div class="project-inner">
+
+                        @* Imagem *@
+                        <a href="@p.Url" target="_blank" rel="noopener noreferrer"
+                           class="project-media" aria-label="Abrir projeto @p.Titulo">
+                            <img src="@Url.Content(p.Imagem)" alt="Projeto @p.Titulo">
+                            <span class="project-shine" aria-hidden="true"></span>
+                        </a>
 
                         @* Texto *@
-                        <div class="col-lg-6 @(invertido ? "order-lg-1" : "")">
-                            <div class="p-4 p-lg-5 d-flex flex-column justify-content-center h-100">
-                                <div class="d-flex align-items-center justify-content-between mb-3">
-                                    <span class="project-number">@p.Numero</span>
-                                    <span class="project-tag badge rounded-pill text-bg-primary text-uppercase px-3 py-2">@p.Tag</span>
-                                </div>
+                        <div class="project-body">
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <span class="project-number">@p.Numero</span>
+                                <span class="project-tag">@p.Tag</span>
+                            </div>
 
-                                <h2 class="display-6 fw-bold mb-3">@p.Titulo</h2>
-                                <p class="text-white-50 mb-4">@p.Descricao</p>
+                            <h2 class="project-title">@p.Titulo</h2>
+                            <p class="project-desc">@p.Descricao</p>
 
-                                <div class="d-flex flex-wrap gap-2 mb-4">
-                                    @foreach (var t in p.Tecnologias)
-                                    {
-                                        <span class="project-chip badge rounded-pill border border-secondary fw-normal px-3 py-2">@t</span>
-                                    }
-                                </div>
+                            <div class="d-flex flex-wrap gap-2 mb-4">
+                                @foreach (var t in p.Tecnologias)
+                                {
+                                    <span class="project-chip">@t</span>
+                                }
+                            </div>
 
-                                <div>
-                                    <a href="@p.Url" target="_blank" rel="noopener noreferrer"
-                                           class="project-link btn btn-light rounded-pill fw-semibold px-4">
-                                        Ver projeto <span class="project-arrow">&rarr;</span>
-                                    </a>
-                                </div>
+                            <div>
+                                <a href="@p.Url" target="_blank" rel="noopener noreferrer" class="project-link">
+                                    Ver projeto <span class="project-arrow"></span>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -95,13 +84,14 @@
         </div>
     </div>
 
-
+    @* ===== CHAMADA FINAL ===== *@
     <div class="container text-center pb-5 pt-3">
         <h2 class="h3 fw-bold mb-3">Quer um projeto assim?</h2>
-        <p class="text-white-50 mb-4">Conte sua ideia e receba uma estimativa em poucos minutos.</p>
-        <a asp-controller="Orcamento" asp-action="Index" class="btn btn-primary btn-lg rounded-pill fw-semibold px-5">Comece agora &rarr;</a>
+        <p class="mb-4 mx-auto projetos-sub">Conte sua ideia e receba uma estimativa em poucos minutos.</p>
+        <a asp-controller="Orcamento" asp-action="Index" class="btn btn-primary btn-lg rounded-pill fw-semibold px-5">Comece agora</a>
     </div>
 </section>
+
 
 @section Scripts {
     <script src="~/js/projetos.js" asp-append-version="true"></script>
