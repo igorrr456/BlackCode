@@ -2,89 +2,331 @@
     ViewData["Title"] = "Serviços | Black in Code";
 }
 
-<section class="bg-black text-white vw-100 position-relative start-50 translate-middle-x" data-bs-theme="dark">
-    <div class="container pt-5 pb-5">
+<link rel="stylesheet" href="~/css/servicos.css" asp-append-version="true" />
 
-        <div class="pt-5 mt-4 mb-5">
-            <span class="text-primary text-uppercase fw-semibold small" style="letter-spacing:.15em">O que oferecemos para você</span>
-            <h1 class="display-4 fw-bold mt-2 mb-3">Serviços<span class="text-primary">.</span></h1>
-            <p class="lead text-white-50 mb-0" style="max-width:640px">
-                Do aplicativo à infraestrutura: cuidamos de todas as etapas para a sua ideia sair do papel e funcionar de verdade.
-            </p>
+<section class="sv-page bg-black text-white vw-100 position-relative start-50 translate-middle-x" data-bs-theme="dark">
+
+    @* ===================== HERO ===================== *@
+    <div class="container sv-hero">
+        <span class="sv-pill"><i></i>O que oferecemos para você</span>
+        <h1>Software que <span class="sv-grad">resolve</span><br />de verdade<span class="text-primary">.</span></h1>
+        <p class="sv-lead">
+            Do aplicativo à infraestrutura: cuidamos de todas as etapas para a sua ideia sair do papel e funcionar de verdade.
+        </p>
+
+        <div class="sv-hero-cta">
+            <a asp-controller="Orcamento" asp-action="Index" class="btn sv-btn-primary btn-lg rounded-pill fw-semibold px-5">Solicitar orçamento</a>
+            <a href="#servicos" class="btn sv-btn-ghost btn-lg rounded-pill fw-semibold px-5">Ver serviços</a>
         </div>
 
-        <div class="row g-4">
+        <ul class="sv-highlights">
+            <li><strong>Sob medida</strong><span>Feito para o seu negócio</span></li>
+            <li><strong>Do zero ao ar</strong><span>Ideia, código e publicação</span></li>
+            <li><strong>Código limpo</strong><span>Fácil de evoluir</span></li>
+            <li><strong>Pós-entrega</strong><span>Suporte e manutenção</span></li>
+        </ul>
+    </div>
 
-            <div class="col-lg-4">
-                <article class="card-feature h-100 d-flex flex-column bg-black bg-opacity-50 border border-secondary rounded-4 p-4 p-xl-5">
-                    <div class="bg-primary bg-opacity-10 text-primary rounded-3 d-inline-flex p-3 mb-4 align-self-start">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    @* ===================== SERVIÇOS ===================== *@
+    <div class="container sv-section" id="servicos">
+        <div class="sv-head sv-reveal">
+            <span class="sv-eyebrow">Nossos serviços</span>
+            <h2>Tudo o que sua empresa precisa para <span class="sv-grad">ir ao digital</span></h2>
+            <p>Soluções de ponta a ponta, desenvolvidas com tecnologia moderna e foco no resultado do seu negócio.</p>
+        </div>
+
+        <div class="sv-grid">
+
+            @* 01 - Apps *@
+            <article class="sv-card sv-reveal">
+                <div class="sv-card-top">
+                    <div class="sv-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <rect x="7" y="2" width="10" height="20" rx="2.5" />
                             <line x1="11" y1="18" x2="13" y2="18" />
                         </svg>
                     </div>
-                    <h2 class="h4 fw-bold">Desenvolvimento de Apps</h2>
-                    <p class="text-white-50">Aplicativos para Android e iOS, com a identidade da sua marca e uma experiência fluida no celular.</p>
-                    <ul class="list-unstyled d-grid gap-2 small mb-4">
-                        <li><span class="text-primary me-2">&#10003;</span>Android e iOS</li>
-                        <li><span class="text-primary me-2">&#10003;</span>Design de telas e experiência de uso</li>
-                        <li><span class="text-primary me-2">&#10003;</span>Publicação nas lojas de aplicativos</li>
-                    </ul>
-                    <a asp-controller="Orcamento" asp-action="Index" class="mt-auto fw-semibold text-white text-decoration-none">
-                        Solicitar orçamento 
-                    </a>
-                </article>
-            </div>
+                    <span class="sv-num">01</span>
+                </div>
+                <h3>Desenvolvimento de Apps</h3>
+                <p>Aplicativos para Android e iOS, com a identidade da sua marca e uma experiência fluida no celular.</p>
+                <ul class="sv-tags">
+                    <li>Android</li>
+                    <li>iOS</li>
+                    <li>Mobile</li>
+                </ul>
+                <ul class="sv-list">
+                    <li>Android e iOS</li>
+                    <li>Design de telas e experiência de uso</li>
+                    <li>Notificações e funcionamento offline</li>
+                    <li>Publicação nas lojas de aplicativos</li>
+                </ul>
+                <a asp-controller="Orcamento" asp-action="Index" class="sv-link">
+                    Solicitar orçamento
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+                </a>
+            </article>
 
-
-            <div class="col-lg-4">
-                <article class="card-feature h-100 d-flex flex-column bg-black bg-opacity-50 border border-secondary rounded-4 p-4 p-xl-5">
-                    <div class="bg-primary bg-opacity-10 text-primary rounded-3 d-inline-flex p-3 mb-4 align-self-start">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9.5 4.5 4.5 0 0 1 17.5 18z" />
-                        </svg>
-                    </div>
-                    <h2 class="h4 fw-bold">Hospedagem em Nuvem</h2>
-                    <p class="text-white-50">Sua aplicação no ar com segurança, estabilidade e espaço para crescer junto com o seu negócio.</p>
-                    <ul class="list-unstyled d-grid gap-2 small mb-4">
-                        <li><span class="text-primary me-2">&#10003;</span>Migração de dados e sistemas</li>
-                        <li><span class="text-primary me-2">&#10003;</span>Armazenamento e backups</li>
-                        <li><span class="text-primary me-2">&#10003;</span>Segurança e monitoramento</li>
-                    </ul>
-                    <a asp-controller="Orcamento" asp-action="Index" class="mt-auto fw-semibold text-white text-decoration-none">
-                        Solicitar orçamento 
-                    </a>
-                </article>
-            </div>
-
-            <div class="col-lg-4">
-                <article class="card-feature h-100 d-flex flex-column bg-black bg-opacity-50 border border-secondary rounded-4 p-4 p-xl-5">
-                    <div class="bg-primary bg-opacity-10 text-primary rounded-3 d-inline-flex p-3 mb-4 align-self-start">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            @* 02 - Sistemas *@
+            <article class="sv-card sv-reveal">
+                <div class="sv-card-top">
+                    <div class="sv-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <polyline points="8 7 3 12 8 17" />
                             <polyline points="16 7 21 12 16 17" />
                             <line x1="14" y1="5" x2="10" y2="19" />
                         </svg>
                     </div>
-                    <h2 class="h4 fw-bold">Desenvolvimento de Sistemas</h2>
-                    <p class="text-white-50">Sistemas web sob medida para organizar, automatizar e dar visão clara da operação da sua empresa.</p>
-                    <ul class="list-unstyled d-grid gap-2 small mb-4">
-                        <li><span class="text-primary me-2">&#10003;</span>Painéis administrativos e relatórios</li>
-                        <li><span class="text-primary me-2">&#10003;</span>Integração com outros sistemas</li>
-                        <li><span class="text-primary me-2">&#10003;</span>Desenvolvimento em .NET</li>
-                    </ul>
-                    <a asp-controller="Orcamento" asp-action="Index" class="mt-auto fw-semibold text-white text-decoration-none">
-                        Solicitar orçamento 
-                    </a>
-                </article>
-            </div>
+                    <span class="sv-num">02</span>
+                </div>
+                <h3>Desenvolvimento de Sistemas</h3>
+                <p>Sistemas web sob medida para organizar, automatizar e dar visão clara da operação da sua empresa.</p>
+                <ul class="sv-tags">
+                    <li>.NET</li>
+                    <li>Web</li>
+                    <li>Sob medida</li>
+                </ul>
+                <ul class="sv-list">
+                    <li>Painéis administrativos e relatórios</li>
+                    <li>Controle de acesso por perfil de usuário</li>
+                    <li>Integração com outros sistemas</li>
+                    <li>Desenvolvimento em .NET</li>
+                </ul>
+                <a asp-controller="Orcamento" asp-action="Index" class="sv-link">
+                    Solicitar orçamento
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+                </a>
+            </article>
+
+            @* 03 - Sites *@
+            <article class="sv-card sv-reveal">
+                <div class="sv-card-top">
+                    <div class="sv-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                            <line x1="3" y1="9" x2="21" y2="9" />
+                            <circle cx="6.5" cy="6.5" r=".6" />
+                            <circle cx="9" cy="6.5" r=".6" />
+                        </svg>
+                    </div>
+                    <span class="sv-num">03</span>
+                </div>
+                <h3>Sites e Landing Pages</h3>
+                <p>Sites institucionais e páginas de captação rápidos, bonitos e preparados para aparecer bem no Google.</p>
+                <ul class="sv-tags">
+                    <li>Responsivo</li>
+                    <li>SEO</li>
+                    <li>Performance</li>
+                </ul>
+                <ul class="sv-list">
+                    <li>Layout moderno e responsivo</li>
+                    <li>Otimização para buscadores (SEO)</li>
+                    <li>Formulários de contato e integrações</li>
+                    <li>Carregamento rápido em qualquer dispositivo</li>
+                </ul>
+                <a asp-controller="Orcamento" asp-action="Index" class="sv-link">
+                    Solicitar orçamento
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+                </a>
+            </article>
+
+            @* 04 - APIs *@
+            <article class="sv-card sv-reveal">
+                <div class="sv-card-top">
+                    <div class="sv-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <ellipse cx="12" cy="5" rx="8" ry="3" />
+                            <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+                            <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+                        </svg>
+                    </div>
+                    <span class="sv-num">04</span>
+                </div>
+                <h3>APIs e Integrações</h3>
+                <p>Conectamos os sistemas da sua empresa para que os dados circulem sem retrabalho e sem planilhas paralelas.</p>
+                <ul class="sv-tags">
+                    <li>REST</li>
+                    <li>Webhooks</li>
+                    <li>Automação</li>
+                </ul>
+                <ul class="sv-list">
+                    <li>APIs REST seguras e documentadas</li>
+                    <li>Integração com pagamentos, ERPs e CRMs</li>
+                    <li>Automação de processos repetitivos</li>
+                    <li>Autenticação e controle de acesso</li>
+                </ul>
+                <a asp-controller="Orcamento" asp-action="Index" class="sv-link">
+                    Solicitar orçamento
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+                </a>
+            </article>
+
+            @* 05 - Nuvem *@
+            <article class="sv-card sv-reveal">
+                <div class="sv-card-top">
+                    <div class="sv-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9.5 4.5 4.5 0 0 1 17.5 18z" />
+                        </svg>
+                    </div>
+                    <span class="sv-num">05</span>
+                </div>
+                <h3>Hospedagem em Nuvem</h3>
+                <p>Sua aplicação no ar com segurança, estabilidade e espaço para crescer junto com o seu negócio.</p>
+                <ul class="sv-tags">
+                    <li>Cloud</li>
+                    <li>Backup</li>
+                    <li>Segurança</li>
+                </ul>
+                <ul class="sv-list">
+                    <li>Migração de dados e sistemas</li>
+                    <li>Armazenamento e backups</li>
+                    <li>Certificado SSL e domínio</li>
+                    <li>Segurança e monitoramento</li>
+                </ul>
+                <a asp-controller="Orcamento" asp-action="Index" class="sv-link">
+                    Solicitar orçamento
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+                </a>
+            </article>
+
+            @* 06 - Manutenção *@
+            <article class="sv-card sv-reveal">
+                <div class="sv-card-top">
+                    <div class="sv-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z" />
+                        </svg>
+                    </div>
+                    <span class="sv-num">06</span>
+                </div>
+                <h3>Manutenção e Suporte</h3>
+                <p>Seu software continua evoluindo depois da entrega: corrigimos, melhoramos e acompanhamos de perto.</p>
+                <ul class="sv-tags">
+                    <li>Suporte</li>
+                    <li>Evolução</li>
+                    <li>Consultoria</li>
+                </ul>
+                <ul class="sv-list">
+                    <li>Correção de erros e ajustes</li>
+                    <li>Novas funcionalidades sob demanda</li>
+                    <li>Revisão e modernização de sistemas existentes</li>
+                    <li>Consultoria técnica</li>
+                </ul>
+                <a asp-controller="Orcamento" asp-action="Index" class="sv-link">
+                    Solicitar orçamento
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+                </a>
+            </article>
+        </div>
+    </div>
+
+    @* ===================== DIFERENCIAIS ===================== *@
+    <div class="container sv-section">
+        <div class="sv-head sv-reveal">
+            <span class="sv-eyebrow">Por que a Black in Code</span>
+            <h2>Em todo projeto, <span class="sv-grad">o mesmo padrão</span></h2>
+            <p>Não importa o tamanho da entrega: o cuidado com qualidade, prazo e comunicação é o mesmo.</p>
         </div>
 
-  
-        <div class="text-center mt-5 pt-4">
-            <h2 class="h3 fw-bold mb-3">Tem um projeto em mente?</h2>
-            
-            <a asp-controller="Orcamento" asp-action="Index" class="btn btn-light btn-lg rounded-pill fw-semibold px-5">Comece agora</a>
+        <div class="sv-diffs">
+            <div class="sv-diff sv-reveal">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+                <h3>Atendimento próximo</h3>
+                <p>Você fala direto com quem desenvolve, sem intermediários e sem linguagem complicada.</p>
+            </div>
+            <div class="sv-diff sv-reveal">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" /><polyline points="9 12 11 14 15 10" /></svg>
+                <h3>Segurança desde o início</h3>
+                <p>Boas práticas de proteção de dados e acesso aplicadas já na arquitetura, não só no final.</p>
+            </div>
+            <div class="sv-diff sv-reveal">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10" /></svg>
+                <h3>Entregas rápidas</h3>
+                <p>Trabalhamos em etapas curtas, com resultados que você acompanha e valida ao longo do caminho.</p>
+            </div>
+            <div class="sv-diff sv-reveal">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="20" x2="6" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="18" y1="20" x2="18" y2="14" /></svg>
+                <h3>Feito para crescer</h3>
+                <p>Código organizado e escalável, pronto para receber novas funcionalidades quando o negócio pedir.</p>
+            </div>
+        </div>
+    </div>
+
+    @* ===================== FAQ ===================== *@
+    <div class="container sv-section">
+        <div class="sv-head sv-reveal mx-auto text-center">
+            <span class="sv-eyebrow">Dúvidas frequentes</span>
+            <h2>Antes de <span class="sv-grad">começar</span></h2>
+        </div>
+
+        <div class="sv-faq">
+            <details class="sv-faq-item sv-reveal">
+                <summary>Como funciona o orçamento?</summary>
+                <p>Você conta a sua ideia pelo formulário, nós entendemos o que precisa ser feito e retornamos com uma proposta clara, com escopo, prazo e valor, sem compromisso.</p>
+            </details>
+            <details class="sv-faq-item sv-reveal">
+                <summary>Não sei exatamente o que preciso. Posso conversar mesmo assim?</summary>
+                <p>Pode, e é bem comum. Ajudamos a transformar uma ideia ainda solta em um escopo realista, indicando o que vale priorizar na primeira versão.</p>
+            </details>
+            <details class="sv-faq-item sv-reveal">
+                <summary>Posso contratar apenas uma parte do serviço?</summary>
+                <p>Sim. Você pode contratar só o app, só a hospedagem, só uma integração ou o projeto completo. Cada serviço funciona de forma independente.</p>
+            </details>
+            <details class="sv-faq-item sv-reveal">
+                <summary>E depois que o projeto for entregue?</summary>
+                <p>Seguimos com você. Oferecemos manutenção, suporte e evolução do sistema para que ele acompanhe o crescimento do seu negócio.</p>
+            </details>
+            <details class="sv-faq-item sv-reveal">
+                <summary>O código e o sistema ficam comigo?</summary>
+                <p>Os detalhes de propriedade e entrega ficam definidos em contrato antes do início, para que tudo seja transparente desde o começo.</p>
+            </details>
+        </div>
+    </div>
+
+    @* ===================== CTA FINAL ===================== *@
+    <div class="container">
+        <div class="sv-cta sv-reveal">
+            <div class="sv-cta-inner">
+                <span class="sv-eyebrow">Vamos conversar</span>
+                <h2>Tem um projeto em mente?</h2>
+                <p>Conte a sua ideia e a gente mostra o melhor caminho para transformá-la em software de verdade.</p>
+                <a asp-controller="Orcamento" asp-action="Index" class="btn sv-btn-primary btn-lg rounded-pill fw-semibold px-5">Comece agora</a>
+            </div>
         </div>
     </div>
 </section>
+
+<script>
+    (function () {
+        var root = document.documentElement;
+        root.classList.add('sv-js');
+
+        var itens = document.querySelectorAll('.sv-reveal');
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('in');
+                        io.unobserve(e.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            itens.forEach(function (el, i) {
+                el.style.transitionDelay = (i % 3) * 90 + 'ms';
+                io.observe(el);
+            });
+        } else {
+            itens.forEach(function (el) { el.classList.add('in'); });
+        }
+
+        // luz que segue o mouse nos cards
+        document.querySelectorAll('.sv-card').forEach(function (card) {
+            card.addEventListener('pointermove', function (ev) {
+                var r = card.getBoundingClientRect();
+                card.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+                card.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+            });
+        });
+    })();
+</script>
