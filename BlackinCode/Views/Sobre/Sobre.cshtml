@@ -11,53 +11,53 @@
     <div class="about-hero-overlay"></div>
 
     <div class="container position-relative about-hero-content">
-      <div class="row align-items-center g-5">
-        <div class="col-lg-6">
-        <span class="about-tag">Sobre nós</span>
-        <h1 class="fw-bold about-title">
-            Tecnologia com cara de <span class="text-accent">projeto sob medida</span>
-        </h1>
-        <p class="about-lead">
-            A Black in Code nasceu pra transformar ideias em sites, lojas virtuais e sistemas web
-            que realmente trabalham pelo seu negócio. Do primeiro papo ao site no ar, e depois dele.
-        </p>
-        <div class="d-flex flex-wrap gap-3 mt-4">
-            <a asp-controller="Contato" asp-action="Contato" class="btn btn-light rounded-pill px-4 py-2 fw-semibold">Fale com a gente</a>
-            <a href="#historia" class="btn btn-outline-light rounded-pill px-4 py-2">Conheça nossa história</a>
-        </div>
-        </div>
-
-        @* Mockup do lado direito (só aparece em telas grandes) *@
-        <div class="col-lg-6 d-none d-lg-block">
-            <div class="mock-wrap">
-                <div class="mock-window">
-                    <div class="mock-bar">
-                        <span></span><span></span><span></span>
-                        <em>seusite.com.br</em>
-                    </div>
-                    <div class="mock-body">
-                        <div class="mock-nav">
-                            <i></i>
-                            <div><b></b><b></b><b></b></div>
-                        </div>
-                        <div class="mock-hero">
-                            <div class="mock-line mock-line-lg"></div>
-                            <div class="mock-line mock-line-lg short"></div>
-                            <div class="mock-line"></div>
-                            <div class="mock-btn"></div>
-                        </div>
-                        <div class="mock-cards">
-                            <div></div><div></div><div></div>
-                        </div>
-                    </div>
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="about-tag">Sobre nós</span>
+                <h1 class="fw-bold about-title">
+                    Tecnologia com cara de <span class="text-accent">projeto sob medida</span>
+                </h1>
+                <p class="about-lead">
+                    A Black in Code nasceu pra transformar ideias em sites, lojas virtuais e sistemas web
+                    que realmente trabalham pelo seu negócio. Do primeiro papo ao site no ar, e depois dele.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a asp-controller="Contato" asp-action="Contato" class="btn btn-light rounded-pill px-4 py-2 fw-semibold">Fale com a gente</a>
+                    <a href="#historia" class="btn btn-outline-light rounded-pill px-4 py-2">Conheça nossa história</a>
                 </div>
+            </div>
 
-                <div class="mock-badge mock-badge-1"><i class="bi bi-lightning-charge-fill"></i> Carrega em 0,8s</div>
-                <div class="mock-badge mock-badge-2"><i class="bi bi-phone"></i> 100% responsivo</div>
-                <div class="mock-badge mock-badge-3"><i class="bi bi-shield-check"></i> Seguro</div>
+            @* Mockup do lado direito (só aparece em telas grandes) *@
+            <div class="col-lg-6 d-none d-lg-block">
+                <div class="mock-wrap">
+                    <div class="mock-window">
+                        <div class="mock-bar">
+                            <span></span><span></span><span></span>
+                            <em>seusite.com.br</em>
+                        </div>
+                        <div class="mock-body">
+                            <div class="mock-nav">
+                                <i></i>
+                                <div><b></b><b></b><b></b></div>
+                            </div>
+                            <div class="mock-hero">
+                                <div class="mock-line mock-line-lg"></div>
+                                <div class="mock-line mock-line-lg short"></div>
+                                <div class="mock-line"></div>
+                                <div class="mock-btn"></div>
+                            </div>
+                            <div class="mock-cards">
+                                <div></div><div></div><div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mock-badge mock-badge-1"><i class="bi bi-lightning-charge-fill"></i> Carrega em 0,8s</div>
+                    <div class="mock-badge mock-badge-2"><i class="bi bi-phone"></i> 100% responsivo</div>
+                    <div class="mock-badge mock-badge-3"><i class="bi bi-shield-check"></i> Seguro</div>
+                </div>
             </div>
         </div>
-      </div>
     </div>
 </section>
 
@@ -289,6 +289,9 @@
 </section>
 
 @* ===== EQUIPE (nomes fictícios: troque pelos reais) ===== *@
+@* FOTOS: substitua os arquivos em wwwroot/Images/equipe/ mantendo o mesmo nome (ou troque o src abaixo).
+   Ideal: foto quadrada, rosto centralizado, ~400x400 px, JPG ou WebP, até 150 KB.
+   Se a imagem não carregar, aparecem as iniciais automaticamente. *@
 <section class="about-section about-section-alt">
     <div class="container">
         <div class="text-center mb-5 reveal">
@@ -300,26 +303,46 @@
         <div class="row g-4 justify-content-center">
             <div class="col-md-6 col-lg-4 reveal">
                 <div class="about-card about-team-card h-100">
-                    <div class="about-avatar">RM</div>
-                    <h3 class="about-card-title">Rafael Moreira</h3>
+                    <div class="about-avatar" data-initials="RM">
+                        <img src="~/Images/igordev.jpeg" alt="Foto de Rafael Moreira" width="400" height="400" loading="lazy" onerror="this.remove()" />
+                    </div>
+                    <h3 class="about-card-title">Igor Campos Leite</h3>
                     <span class="about-team-role">Fundador &middot; Back-end</span>
                     <p class="about-card-text">Cuida da arquitetura e garante que cada sistema seja rápido, seguro e fácil de evoluir.</p>
+         
+                    <div class="about-social">
+                        <a href="https://www.linkedin.com/in/igor-campos-064264380/" target="_blank" rel="noopener" aria-label="LinkedIn de Rafael Moreira"><i class="bi bi-linkedin"></i></a>
+                        <a href="https://github.com/igorrr456" target="_blank" rel="noopener" aria-label="GitHub de Rafael Moreira"><i class="bi bi-github"></i></a>
+                    </div>
+                    
                 </div>
             </div>
             <div class="col-md-6 col-lg-4 reveal">
                 <div class="about-card about-team-card h-100">
-                    <div class="about-avatar">CD</div>
-                    <h3 class="about-card-title">Camila Duarte</h3>
+                    <div class="about-avatar" data-initials="CD">
+                        <img src="~/Images/henriquedev.jpeg" alt="Foto de Camila Duarte" width="400" height="400" loading="lazy" onerror="this.remove()" />
+                    </div>
+                    <h3 class="about-card-title">Henrique vincenzo</h3>
                     <span class="about-team-role">Design &middot; Front-end</span>
                     <p class="about-card-text">Transforma a identidade da sua marca em interfaces bonitas, fluidas e fáceis de usar.</p>
+                    <div class="about-social">
+                        <a href="https://www.linkedin.com/in/henrique-vincenzo/" target="_blank" rel="noopener" aria-label="LinkedIn de Rafael Moreira"><i class="bi bi-linkedin"></i></a>
+                        <a href="https://github.com/Xplosion123" target="_blank" rel="noopener" aria-label="GitHub de Rafael Moreira"><i class="bi bi-github"></i></a>
+                    </div>
                 </div>
             </div>
             <div class="col-md-6 col-lg-4 reveal">
                 <div class="about-card about-team-card h-100">
-                    <div class="about-avatar">LA</div>
-                    <h3 class="about-card-title">Lucas Andrade</h3>
+                    <div class="about-avatar" data-initials="LA">
+                        <img src="~/Images/equipe/lucas-andrade.jpg" alt="Foto de Lucas Andrade" width="400" height="400" loading="lazy" onerror="this.remove()" />
+                    </div>
+                    <h3 class="about-card-title">Lucas Prado</h3>
                     <span class="about-team-role">Suporte &middot; Infraestrutura</span>
-                    <p class="about-card-text">Cuida de hospedagem, backups e monitoramento para o seu projeto ficar sempre no ar.</p>
+                    <p class="about-card-text">Cuida de hospedagem, Banco de dados e backups  para o seu projeto ficar sempre no ar.</p>
+                    <div class="about-social">
+                        <a href="https://www.linkedin.com/in/lucas-prado-8897ba308/" target="_blank" rel="noopener" aria-label="LinkedIn de Rafael Moreira"><i class="bi bi-linkedin"></i></a>
+                        <a href="https://github.com/lucasprado2008" target="_blank" rel="noopener" aria-label="GitHub de Rafael Moreira"><i class="bi bi-github"></i></a>
+                    </div>
                 </div>
             </div>
         </div>
