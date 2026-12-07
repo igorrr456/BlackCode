@@ -404,3 +404,305 @@ body {
         background: linear-gradient(180deg, rgba(13, 17, 26, 0.85) 0%, rgba(13, 17, 26, 0.75) 100%);
     }
 }
+
+
+/* =====================================================
+   NOVAS SEÇÕES (Missão/Visão, Valores, Trajetória,
+   Comparativo, Equipe, Tecnologias, CTA)
+   ===================================================== */
+.about-sub {
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--bic-muted);
+    line-height: 1.7;
+}
+
+/* lista com check / x (sem depender de fonte de ícones) */
+.about-check-list {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: .7rem;
+}
+
+.about-check-list li {
+    display: flex;
+    gap: .7rem;
+    align-items: flex-start;
+    font-size: .93rem;
+    line-height: 1.5;
+    color: #fff;
+}
+
+.about-check-list li::before {
+    content: "";
+    flex: 0 0 20px;
+    height: 20px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: rgba(13, 110, 253, .18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236ea8fe' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 12.5 10.5 17 18 8'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+
+.about-check-list.is-no li {
+    color: var(--bic-muted);
+}
+
+.about-check-list.is-no li::before {
+    background: rgba(241, 112, 123, .14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f1707b' stroke-width='3.2' stroke-linecap='round'%3E%3Cline x1='7' y1='7' x2='17' y2='17'/%3E%3Cline x1='17' y1='7' x2='7' y2='17'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+
+/* ---------- Missão e Visão ---------- */
+.about-pillar {
+    position: relative;
+    overflow: hidden;
+    padding: 2.25rem;
+}
+
+.about-pillar::before {
+    content: "";
+    position: absolute;
+    right: -90px;
+    bottom: -120px;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(13, 110, 253, .25), transparent 70%);
+    pointer-events: none;
+}
+
+.about-pillar > * {
+    position: relative;
+}
+
+.about-pillar-icon {
+    display: flex;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 1.25rem;
+    border-radius: 16px;
+    font-size: 1.8rem;
+}
+
+.about-pillar-title {
+    margin: .9rem 0 .8rem;
+    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+    font-weight: 700;
+    line-height: 1.3;
+    color: #fff;
+}
+
+/* ---------- Valores (ícone + número) ---------- */
+.about-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.1rem;
+}
+
+.about-card-head .about-step-icon {
+    margin-bottom: 0;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.about-card-head .about-num {
+    margin: 0;
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, .16);
+}
+
+.about-card:hover .about-step-icon {
+    background: rgba(13, 110, 253, .24);
+    transform: scale(1.06);
+}
+
+/* ---------- Trajetória (linha do tempo) ---------- */
+.about-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.about-tl-item {
+    position: relative;
+    padding-top: 2.2rem;
+}
+
+.about-tl-item::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 0;
+    right: -1.5rem;
+    height: 2px;
+    background: linear-gradient(90deg, var(--bic-blue), rgba(13, 110, 253, .15));
+}
+
+.about-tl-item:last-child::before {
+    right: 0;
+    background: linear-gradient(90deg, var(--bic-blue), transparent);
+}
+
+.about-tl-item::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--bic-bg-alt);
+    border: 3px solid var(--bic-blue);
+    box-shadow: 0 0 0 5px rgba(13, 110, 253, .15);
+}
+
+.about-tl-year {
+    display: inline-block;
+    margin-bottom: .5rem;
+    font-size: .9rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    color: var(--bic-blue);
+}
+
+/* ---------- Comparativo ---------- */
+.about-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.about-compare-col {
+    position: relative;
+    padding: 2rem;
+    border: 1px solid var(--bic-border);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .02);
+}
+
+.about-compare-col h3 {
+    margin: 0 0 1.25rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--bic-muted);
+}
+
+.about-compare-col .about-check-list {
+    margin-top: 0;
+}
+
+.about-compare-col.is-bic {
+    border-color: var(--bic-blue);
+    background: linear-gradient(180deg, #05070b 0%, #0b0f17 100%);
+    box-shadow: 0 12px 40px rgba(13, 110, 253, .18);
+}
+
+.about-compare-col.is-bic h3 {
+    color: #fff;
+}
+
+.about-compare-badge {
+    position: absolute;
+    top: -12px;
+    right: 1.5rem;
+    padding: .2rem .85rem;
+    border-radius: 999px;
+    background: var(--bic-blue);
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+
+/* ---------- Equipe ---------- */
+.about-team-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+}
+
+.about-avatar {
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 1.1rem;
+    border-radius: 50%;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #0d6efd, #0a3d91);
+    box-shadow: 0 0 0 5px rgba(13, 110, 253, .15);
+}
+
+.about-team-role {
+    display: block;
+    margin-bottom: .8rem;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--bic-blue);
+}
+
+/* ---------- Tecnologias (agrupadas) ---------- */
+.about-tech-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+}
+
+.about-tech-card {
+    padding: 1.5rem;
+}
+
+.about-tech-card h3 {
+    margin: 0 0 1rem;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--bic-blue);
+}
+
+.about-tech-card .about-chip {
+    padding: .35rem .85rem;
+    font-size: .85rem;
+}
+
+/* ---------- Responsivo (novas seções) ---------- */
+@media (max-width: 991.98px) {
+    .about-tech-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .about-timeline { grid-template-columns: 1fr; gap: 0; }
+
+    .about-tl-item { padding: 0 0 2rem 2.2rem; }
+
+    .about-tl-item::before {
+        top: 8px;
+        bottom: 0;
+        left: 7px;
+        right: auto;
+        width: 2px;
+        height: auto;
+        background: linear-gradient(180deg, var(--bic-blue), rgba(13, 110, 253, .15));
+    }
+
+    .about-tl-item:last-child::before {
+        right: auto;
+        background: linear-gradient(180deg, var(--bic-blue), transparent);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .about-compare { grid-template-columns: 1fr; }
+
+    .about-tech-grid { grid-template-columns: 1fr; }
+
+    .about-pillar { padding: 1.6rem; }
+}
